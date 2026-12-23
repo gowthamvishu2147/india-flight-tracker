@@ -19,396 +19,196 @@
       --amber-bg: #fffbeb;
       --slate-bg: #f1f5f9;
       --navy: #0a1b33;
-      --accent: #10b981;
+      --danger: #b91c1c;
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 86px;
+      padding-bottom: 88px;
     }
-
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(243, 241, 236, 0.92);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(243, 241, 236, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-      padding: 14px 16px 10px;
+      padding: 12px 14px 10px;
     }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
     .logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--navy);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(10, 27, 51, 0.25);
+      width: 34px; height: 34px; border-radius: 50%; background: var(--navy);
+      display: grid; place-items: center; box-shadow: 0 4px 12px rgba(10, 27, 51, 0.25);
     }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand .sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+    .dot.live { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .refresh-btn {
+      border: 0; background: var(--navy); color: #4ade80;
+      font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
+    .refresh-btn:disabled { opacity: 0.6; cursor: default; }
 
-    .brand .sub {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .home-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--navy);
-      color: #4ade80;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-top: 10px;
-      scrollbar-width: none;
-    }
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-top: 9px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-
     .chip {
-      flex: 0 0 auto;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: #334155;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
+      flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface);
+      color: #334155; font-size: 12px; font-weight: 700; padding: 6px 11px;
+      border-radius: 999px; cursor: pointer;
     }
-    .chip.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    .container {
-      padding: 14px 14px 0;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
+    .container { padding: 12px 14px 0; max-width: 640px; margin: 0 auto; }
     .section-note {
-      font-size: 11px;
-      color: var(--muted);
-      margin: 0 2px 10px;
-      display: flex;
-      justify-content: space-between;
+      font-size: 11px; color: var(--muted); margin: 0 2px 10px;
+      display: flex; justify-content: space-between; align-items: center;
     }
 
-    /* Zomunk-inspired Boarding-Pass Deal Card */
+    .banner {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      font-size: 12px; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .banner.err { background: #fef2f2; border-color: #fecaca; color: var(--danger); }
+    .banner.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+
+    /* Boarding-Pass Card */
     .ticket {
-      background: var(--surface);
-      border-radius: 22px;
+      background: var(--surface); border-radius: 22px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      margin-bottom: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(15, 23, 42, 0.05);
-      transition: transform 0.12s ease;
+      margin-bottom: 13px; overflow: hidden; border: 1px solid rgba(15, 23, 42, 0.05);
     }
-    .ticket:active { transform: scale(0.99); }
-
-    .ticket-top {
-      display: grid;
-      grid-template-columns: 1fr 112px;
-      min-height: 158px;
-      cursor: pointer;
-    }
-
+    .ticket-top { display: grid; grid-template-columns: 1fr 106px; min-height: 152px; cursor: pointer; }
     .ticket-info {
-      padding: 14px 14px 12px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1.5px dashed #cbd5e1;
-      position: relative;
+      padding: 13px 13px 11px 15px; display: flex; flex-direction: column;
+      justify-content: space-between; border-right: 1.5px dashed #cbd5e1; position: relative;
     }
-
-    .ticket-info::before,
-    .ticket-info::after {
-      content: "";
-      position: absolute;
-      right: -8px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--bg);
-      z-index: 2;
+    .ticket-info::before, .ticket-info::after {
+      content: ""; position: absolute; right: -8px; width: 16px; height: 16px;
+      border-radius: 50%; background: var(--bg); z-index: 2;
     }
     .ticket-info::before { top: -8px; }
     .ticket-info::after { bottom: -8px; }
 
-    .route-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
+    .route-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .route-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--slate-bg);
-      color: #475569;
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--slate-bg); color: #475569;
     }
-    .route-code.alt {
-      background: var(--emerald-bg);
-      color: var(--emerald);
-    }
-
+    .route-code.alt { background: var(--emerald-bg); color: var(--emerald); }
     .verdict {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--navy);
-      color: #4ade80;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px;
+      padding: 3px 7px; border-radius: 999px; background: var(--navy); color: #4ade80;
     }
-    .verdict.warn {
-      background: var(--amber-bg);
-      color: var(--amber);
-    }
+    .verdict.warn { background: var(--amber-bg); color: var(--amber); }
 
-    .origin-sub {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .city {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.8px;
-      line-height: 1.05;
-    }
-
-    .meta-line {
-      font-size: 11px;
-      color: #475569;
-      margin-top: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .origin-sub { margin-top: 7px; font-size: 11.5px; color: var(--muted); }
+    .city { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.7px; line-height: 1.05; }
+    .meta-line { font-size: 11px; color: #475569; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .fare-strip {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #eef2f6;
+      display: flex; align-items: baseline; gap: 13px; margin-top: 9px;
+      padding-top: 8px; border-top: 1px solid #eef2f6;
     }
-
-    .fare-col .lbl {
-      font-size: 9px;
-      font-weight: 700;
-      color: #94a3b8;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-    .fare-col .val {
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: -0.4px;
-    }
-    .fare-col .usual {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-    .fare-col .cls {
-      font-size: 12px;
-      font-weight: 700;
-      color: #0f172a;
-    }
+    .fare-col .lbl { font-size: 8.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.8px; text-transform: uppercase; }
+    .fare-col .val { font-size: 18px; font-weight: 900; letter-spacing: -0.4px; }
+    .fare-col .usual { font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: line-through; }
+    .fare-col .cls { font-size: 11.5px; font-weight: 700; }
 
     .ticket-art {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 8px;
-      color: #fff;
-      text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 12px 7px; color: #fff; text-align: center;
     }
     .art-flag { font-size: 26px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25)); }
     .art-iata {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      background: rgba(10, 27, 51, 0.55);
-      padding: 4px 8px;
-      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 800;
+      letter-spacing: 1px; background: rgba(10, 27, 51, 0.55); padding: 4px 8px; border-radius: 9px;
     }
-    .art-stops {
-      font-size: 10px;
-      font-weight: 700;
-      background: rgba(255,255,255,0.22);
-      padding: 3px 7px;
-      border-radius: 999px;
-    }
+    .art-stops { font-size: 10px; font-weight: 700; background: rgba(255,255,255,0.22); padding: 3px 7px; border-radius: 999px; }
 
     .ticket-drawer {
-      display: none;
-      padding: 12px 16px 14px;
-      background: var(--surface-soft);
-      border-top: 1px solid #eef2f6;
-      font-size: 12px;
+      display: none; padding: 12px 15px 14px; background: var(--surface-soft);
+      border-top: 1px solid #eef2f6; font-size: 12px;
     }
     .ticket.open .ticket-drawer { display: block; }
-
-    .drawer-row {
-      color: #334155;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
+    .drawer-row { color: #334155; line-height: 1.45; margin-bottom: 10px; }
 
     .book-btn {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      background: var(--navy);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 12px 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
+      width: 100%; border: 0; border-radius: 12px; background: var(--navy); color: #fff;
+      font-size: 14px; font-weight: 800; padding: 12px 14px; cursor: pointer;
     }
-    .book-btn:active { opacity: 0.9; }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .sec-btn {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 10px; padding: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    /* Simple list cards for Moat / Guide tabs */
+    /* Search Form */
+    .form-card {
+      background: var(--surface); border-radius: 20px; padding: 15px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); margin-bottom: 14px;
+    }
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--slate-bg); padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .seg button {
+      border: 0; background: transparent; padding: 8px; border-radius: 9px;
+      font-size: 12px; font-weight: 800; color: #475569; cursor: pointer;
+    }
+    .seg button.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; border: 1px solid var(--line); border-radius: 11px;
+      padding: 10px 12px; font-size: 14px; font-weight: 600; background: #fff; color: var(--ink);
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .quick-airports { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .mini-pill {
+      border: 1px solid var(--line); background: var(--surface-soft); color: #334155;
+      font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 8px; cursor: pointer;
+    }
+
     .info-card {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      background: var(--surface); border-radius: 16px; padding: 14px 16px;
+      margin-bottom: 11px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
-    .info-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
+    .info-card h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; }
     .info-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .bar-wrap { height: 8px; border-radius: 999px; background: #e2e8f0; margin: 10px 0 6px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #38bdf8); }
+    .moat-nums { display: flex; justify-content: space-between; font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #475569; }
 
-    .bar-wrap {
-      height: 8px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      margin: 10px 0 6px;
-      position: relative;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #10b981, #38bdf8);
-    }
-    .moat-nums {
-      display: flex;
-      justify-content: space-between;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: #475569;
-    }
-
-    /* Bottom Navigation */
     .tabbar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-      z-index: 30;
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 30;
     }
     .tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      padding: 4px;
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 10.5px; font-weight: 700; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; cursor: pointer; padding: 4px;
     }
-    .tab .ico { font-size: 18px; }
+    .tab .ico { font-size: 17px; }
     .tab.active { color: var(--navy); }
-
-    .empty {
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .empty { text-align: center; padding: 30px 18px; color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
+  <datalist id="indiaAirports"></datalist>
+
   <header class="topbar">
     <div class="brand-row">
       <div class="brand">
@@ -419,14 +219,16 @@
           </svg>
         </div>
         <div>
-          <h1 id="appTitle">BLR Flight Deals</h1>
-          <div class="sub">Round-trip radar · INR · Junk-filtered</div>
+          <h1 id="appTitle">Flight Deals Radar</h1>
+          <div class="sub"><span class="dot" id="liveDot"></span><span id="liveLabel">Loading…</span></div>
         </div>
       </div>
-      <div class="home-pill" id="homeBadge">BLR HUB</div>
+      <div class="top-actions">
+        <button class="refresh-btn" id="refreshBtn" onclick="refreshNewDeals()">↻ Fetch New</button>
+      </div>
     </div>
     <div class="chips" id="filterChips">
-      <button class="chip active" data-filter="all">All Deals</button>
+      <button class="chip active" data-filter="all">All</button>
       <button class="chip" data-filter="home">From Home</button>
       <button class="chip" data-filter="alt">Alt Hubs</button>
       <button class="chip" data-filter="direct">Direct</button>
@@ -438,21 +240,24 @@
 
   <nav class="tabbar">
     <button class="tab active" data-tab="deals"><span class="ico">🎫</span><span>Deals</span></button>
-    <button class="tab" data-tab="moat"><span class="ico">📊</span><span>Fare Moat</span></button>
-    <button class="tab" data-tab="commands"><span class="ico">⚡</span><span>Bot Actions</span></button>
+    <button class="tab" data-tab="search"><span class="ico">🔍</span><span>Search</span></button>
+    <button class="tab" data-tab="moat"><span class="ico">📊</span><span>Moat</span></button>
+    <button class="tab" data-tab="settings"><span class="ico">⚙️</span><span>Bot</span></button>
   </nav>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      try { tg.setHeaderColor("#f3f1ec"); } catch (_) {}
+    if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#f3f1ec"); } catch (_) {} }
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("api")) {
+      localStorage.setItem("ift_api_url", params.get("api").replace(/\/+$/, ""));
     }
 
     const THEMES = {
       DXB: ["linear-gradient(180deg,#c89b6e,#7d5a3b)", "🇦🇪"],
       AUH: ["linear-gradient(180deg,#c89b6e,#7d5a3b)", "🇦🇪"],
+      DOH: ["linear-gradient(180deg,#c89b6e,#7d5a3b)", "🇶🇦"],
       FCO: ["linear-gradient(180deg,#9aa188,#5c6556)", "🇮🇹"],
       SIN: ["linear-gradient(180deg,#1e4d6b,#0f2636)", "🇸🇬"],
       BKK: ["linear-gradient(180deg,#d77b4a,#6f3722)", "🇹🇭"],
@@ -466,18 +271,43 @@
       KUL: ["linear-gradient(180deg,#25636b,#133138)", "🇲🇾"],
       GOX: ["linear-gradient(180deg,#2e86ab,#154c66)", "🇮🇳"],
       COK: ["linear-gradient(180deg,#3b8d7e,#18473e)", "🇮🇳"],
+      BOM: ["linear-gradient(180deg,#c89b6e,#5c4128)", "🇮🇳"],
+      DEL: ["linear-gradient(180deg,#8d7f6a,#4a4236)", "🇮🇳"],
     };
 
     const CITY_FROM = {
-      BLR: "Bengaluru", HYD: "Hyderabad", MAA: "Chennai",
-      BOM: "Mumbai", DEL: "Delhi", COK: "Kochi", CCU: "Kolkata"
+      BLR: "Bengaluru", HYD: "Hyderabad", MAA: "Chennai", BOM: "Mumbai",
+      DEL: "Delhi", COK: "Kochi", CCU: "Kolkata", PNQ: "Pune",
+      AMD: "Ahmedabad", GOX: "Goa", GOI: "Goa", JAI: "Jaipur", LKO: "Lucknow",
     };
 
+    function defaultDatePlus(days) {
+      const d = new Date(Date.now() + days * 86400000);
+      return d.toISOString().slice(0, 10);
+    }
+
     let STATE = {
-      data: null,
+      apiUrl: localStorage.getItem("ift_api_url") || "",
+      liveConnected: false,
+      data: { home_airport: "BLR", updated_at: "", deals: [], moat: [] },
+      airports: [],
       tab: "deals",
       filter: "all",
-      openId: null,
+      openKey: null,
+      notice: null,
+      searchMode: "anywhere", // "anywhere" or "route"
+      searchTrip: "round-trip",
+      searchOrigin: "BLR",
+      searchRegion: "anywhere",
+      searchDest: "DXB",
+      searchDate: defaultDatePlus(45),
+      searchNights: 5,
+      searchReturn: defaultDatePlus(50),
+      searchCabin: "economy",
+      searchStops: "any",
+      searchBusy: false,
+      searchResults: null,
+      searchMeta: "",
     };
 
     function fmtINR(n) {
@@ -487,10 +317,7 @@
       const last3 = s.slice(-3);
       let rest = s.slice(0, -3);
       const out = [];
-      while (rest.length > 2) {
-        out.unshift(rest.slice(-2));
-        rest = rest.slice(0, -2);
-      }
+      while (rest.length > 2) { out.unshift(rest.slice(-2)); rest = rest.slice(0, -2); }
       if (rest) out.unshift(rest);
       return "₹" + out.join(",") + "," + last3;
     }
@@ -502,72 +329,159 @@
       else window.open(url, "_blank", "noopener");
     }
 
-    function copyLink(url) {
-      navigator.clipboard?.writeText(url).catch(() => {});
-      if (tg && tg.showAlert) tg.showAlert("Booking link copied!");
+    function copyText(txt, label) {
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      if (tg && tg.showAlert) tg.showAlert(label || "Copied!");
+    }
+
+    function setLiveStatus(ok, text) {
+      STATE.liveConnected = ok;
+      document.getElementById("liveDot").classList.toggle("live", ok);
+      document.getElementById("liveLabel").textContent = text;
+    }
+
+    function renderCardHtml(item, keyPrefix) {
+      const home = STATE.data.home_airport || "BLR";
+      const [grad, flag] = THEMES[item.destination] || ["linear-gradient(180deg,#224b6e,#173449)", "✈️"];
+      const isAlt = item.origin !== home;
+      const key = `${keyPrefix}-${item.id}-${item.origin}-${item.destination}`;
+      const isOpen = STATE.openKey === key;
+      const warn = !(item.verdict === "BOOK NOW" || item.verdict === "GOOD DEAL");
+      const stopsLabel = item.stops === 0 ? "Direct" : (item.stops != null ? `${item.stops} stop` : "—");
+      const routeBadge = isAlt ? `ALT · ${item.origin}→${item.destination}` : `${item.origin}→${item.destination}`;
+      const dates = item.return_date ? `${item.depart_date} ⇄ ${item.return_date}` : `${item.depart_date} (OW)`;
+      const safeUrl = (item.booking_url || "").replace(/'/g, "\\'");
+      return `
+        <article class="ticket ${isOpen ? "open" : ""}">
+          <div class="ticket-top" onclick="toggleCard('${key}')">
+            <div class="ticket-info">
+              <div>
+                <div class="route-row">
+                  <span class="route-code ${isAlt ? "alt" : ""}">${routeBadge}</span>
+                  <span class="verdict ${warn ? "warn" : ""}">${item.verdict || "DEAL"}</span>
+                </div>
+                <div class="origin-sub">${CITY_FROM[item.origin] || item.origin} to</div>
+                <h2 class="city">${item.city || item.destination}</h2>
+                <div class="meta-line">${dates} · ${item.airline || ""}</div>
+              </div>
+              <div class="fare-strip">
+                <div class="fare-col"><div class="lbl">Fare From</div><div class="val">${fmtINR(item.price)}</div></div>
+                ${item.usual_price ? `<div class="fare-col"><div class="lbl">Usually</div><div class="usual">${fmtINR(item.usual_price)}</div></div>` : ""}
+                <div class="fare-col"><div class="lbl">Class</div><div class="cls">${(item.cabin || "Economy").replace(/^./, c => c.toUpperCase())}</div></div>
+              </div>
+            </div>
+            <div class="ticket-art" style="background:${grad}">
+              <div class="art-flag">${flag}</div>
+              <div class="art-iata">${item.destination}</div>
+              <div class="art-stops">${stopsLabel}</div>
+            </div>
+          </div>
+          <div class="ticket-drawer">
+            <div class="drawer-row">
+              <b>Score:</b> ${item.score ?? "—"}/100 · ${item.country || ""}<br/>
+              ${item.rationale ? `${item.rationale}<br/>` : ""}
+              ${isAlt ? `Departs from <b>${item.origin}</b> (non-home hub) — factor in positioning travel.` : `Departs from home hub <b>${home}</b>.`}
+            </div>
+            <button class="book-btn" onclick="openBooking('${safeUrl}')">✈️ Open Booking Page (${fmtINR(item.price)})</button>
+            <div class="btn-row">
+              <button class="sec-btn" onclick="copyText('${safeUrl}','Booking link copied!')">Copy Link</button>
+              <button class="sec-btn" onclick="toggleCard('${key}')">Close</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderNotice() {
+      if (!STATE.notice) return "";
+      return `<div class="banner ${STATE.notice.kind || ''}">${STATE.notice.text}</div>`;
     }
 
     function renderDeals() {
-      const d = STATE.data;
       const main = document.getElementById("mainView");
-      const home = d.home_airport || "BLR";
-      let deals = (d.deals || []).slice();
-
+      const home = STATE.data.home_airport || "BLR";
+      let deals = (STATE.data.deals || []).slice();
       if (STATE.filter === "home") deals = deals.filter(x => x.origin === home);
       if (STATE.filter === "alt") deals = deals.filter(x => x.origin !== home);
       if (STATE.filter === "direct") deals = deals.filter(x => x.stops === 0);
       if (STATE.filter === "good") deals = deals.filter(x => ["BOOK NOW", "GOOD DEAL"].includes(x.verdict));
 
-      let html = `<div class="section-note"><span>${deals.length} curated round-trip deal${deals.length !== 1 ? "s" : ""}</span><span>Updated ${d.updated_at || "today"}</span></div>`;
+      let html = renderNotice() + `<div class="section-note"><span>${deals.length} deal${deals.length !== 1 ? "s" : ""}</span><span>Updated ${STATE.data.updated_at || "—"}</span></div>`;
       if (!deals.length) {
-        main.innerHTML = html + `<div class="empty">No deals match this filter yet. Try switching to <b>All Deals</b> or run <code>/daily</code> in the bot!</div>`;
+        main.innerHTML = html + `<div class="empty">No deals match this filter. Try <b>All</b> or tap <b>↻ Fetch New</b>!</div>`;
         return;
       }
+      html += deals.map(d => renderCardHtml(d, "d")).join("");
+      main.innerHTML = html;
+    }
 
-      for (const item of deals) {
-        const [grad, flag] = THEMES[item.destination] || ["linear-gradient(180deg,#224b6e,#173449)", "✈️"];
-        const isAlt = item.origin !== home;
-        const isOpen = STATE.openId === item.id;
-        const warn = !(item.verdict === "BOOK NOW" || item.verdict === "GOOD DEAL");
-        const stopsLabel = item.stops === 0 ? "Direct" : `${item.stops} stop`;
-        const routeBadge = isAlt ? `ALT · ${item.origin}→${item.destination}` : `${item.origin}→${item.destination}`;
-        html += `
-          <article class="ticket ${isOpen ? "open" : ""}" data-id="${item.id}">
-            <div class="ticket-top" onclick="toggleCard(${item.id})">
-              <div class="ticket-info">
-                <div>
-                  <div class="route-row">
-                    <span class="route-code ${isAlt ? "alt" : ""}">${routeBadge}</span>
-                    <span class="verdict ${warn ? "warn" : ""}">${item.verdict}</span>
-                  </div>
-                  <div class="origin-sub">${CITY_FROM[item.origin] || item.origin} to</div>
-                  <h2 class="city">${item.city}</h2>
-                  <div class="meta-line">${item.depart_date} ⇄ ${item.return_date} · ${item.airline || ""}</div>
-                </div>
-                <div class="fare-strip">
-                  <div class="fare-col"><div class="lbl">Fare From</div><div class="val">${fmtINR(item.price)}</div></div>
-                  ${item.usual_price ? `<div class="fare-col"><div class="lbl">Usually</div><div class="usual">${fmtINR(item.usual_price)}</div></div>` : ""}
-                  <div class="fare-col"><div class="lbl">Class</div><div class="cls">${(item.cabin || "Economy").replace(/^./, c => c.toUpperCase())}</div></div>
-                </div>
-              </div>
-              <div class="ticket-art" style="background:${grad}">
-                <div class="art-flag">${flag}</div>
-                <div class="art-iata">${item.destination}</div>
-                <div class="art-stops">${stopsLabel}</div>
-              </div>
+    function renderSearch() {
+      const main = document.getElementById("mainView");
+      const quick = ["BLR", "DEL", "BOM", "MAA", "HYD", "COK", "CCU", "GOX"];
+      let html = renderNotice() + `
+        <div class="form-card">
+          <div class="seg">
+            <button class="${STATE.searchMode === 'anywhere' ? 'active' : ''}" onclick="STATE.searchMode='anywhere';render();">🌍 Anywhere / Region</button>
+            <button class="${STATE.searchMode === 'route' ? 'active' : ''}" onclick="STATE.searchMode='route';render();">✈️ Specific Route</button>
+          </div>
+          <div class="field">
+            <label>From Indian Airport (any of 117)</label>
+            <input id="inpOrigin" list="indiaAirports" value="${STATE.searchOrigin}" placeholder="e.g. BLR, DEL, BOM, COK, JAI…" oninput="STATE.searchOrigin=this.value.toUpperCase().slice(0,3)" />
+            <div class="quick-airports">
+              ${quick.map(c => `<button class="mini-pill" onclick="STATE.searchOrigin='${c}';render();">${c}</button>`).join("")}
             </div>
-            <div class="ticket-drawer">
-              <div class="drawer-row">
-                <b>Deal Score:</b> ${item.score ?? "—"}/100 · ${item.country || ""} · Round-trip fare.<br/>
-                ${isAlt ? `Departs from <b>${item.origin}</b> (non-home hub) — factor in domestic positioning travel before booking.` : `Departs direct from your home hub <b>${home}</b>.`}
-              </div>
-              <button class="book-btn" onclick="openBooking('${(item.booking_url || "").replace(/'/g, "\\'")}')">✈️ Open Booking Page (${fmtINR(item.price)})</button>
-              <div class="btn-row">
-                <button class="sec-btn" onclick="copyLink('${(item.booking_url || "").replace(/'/g, "\\'")}')">Copy Link</button>
-                <button class="sec-btn" onclick="toggleCard(${item.id})">Close</button>
-              </div>
+          </div>
+          ${STATE.searchMode === 'anywhere' ? `
+            <div class="field">
+              <label>Destination Region</label>
+              <select onchange="STATE.searchRegion=this.value">
+                ${[["anywhere","Anywhere (Global)"],["india","India (Domestic)"],["asia","Asia"],["europe","Europe"],["north-america","North America"],["oceania","Oceania"],["africa","Africa"]].map(([v,l]) => `<option value="${v}" ${STATE.searchRegion===v?'selected':''}>${l}</option>`).join("")}
+              </select>
             </div>
-          </article>`;
+          ` : `
+            <div class="field">
+              <label>To Airport (IATA code worldwide)</label>
+              <input id="inpDest" value="${STATE.searchDest}" placeholder="e.g. DXB, SIN, BKK, FCO, LHR, NRT…" oninput="STATE.searchDest=this.value.toUpperCase().slice(0,3)" />
+            </div>
+          `}
+          <div class="seg">
+            <button class="${STATE.searchTrip === 'round-trip' ? 'active' : ''}" onclick="STATE.searchTrip='round-trip';render();">⇄ Round-Trip</button>
+            <button class="${STATE.searchTrip === 'one-way' ? 'active' : ''}" onclick="STATE.searchTrip='one-way';render();">→ One-Way</button>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>Depart Date</label>
+              <input type="date" value="${STATE.searchDate}" onchange="STATE.searchDate=this.value" />
+            </div>
+            ${STATE.searchTrip === 'round-trip' ? (
+              STATE.searchMode === 'anywhere'
+                ? `<div class="field"><label>Trip Nights</label><input type="number" min="1" max="30" value="${STATE.searchNights}" onchange="STATE.searchNights=parseInt(this.value)||5" /></div>`
+                : `<div class="field"><label>Return Date</label><input type="date" value="${STATE.searchReturn}" onchange="STATE.searchReturn=this.value" /></div>`
+            ) : `<div class="field"><label>Trip</label><input value="One-Way" disabled /></div>`}
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>Cabin Class</label>
+              <select onchange="STATE.searchCabin=this.value">
+                ${[["economy","Economy"],["premium-economy","Premium Economy"],["business","Business"],["first","First Class"]].map(([v,l]) => `<option value="${v}" ${STATE.searchCabin===v?'selected':''}>${l}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Stops</label>
+              <select onchange="STATE.searchStops=this.value">
+                ${[["any","Any (Direct + Conn)"],["direct","Direct Only"],["1stop","1 Stop Max"]].map(([v,l]) => `<option value="${v}" ${STATE.searchStops===v?'selected':''}>${l}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <button class="book-btn" ${STATE.searchBusy ? "disabled" : ""} onclick="runLiveSearch()">
+            ${STATE.searchBusy ? "Searching live fares…" : "🔍 Find Live Deals"}
+          </button>
+        </div>`;
+
+      if (STATE.searchResults) {
+        html += `<div class="section-note"><span>${STATE.searchMeta}</span><span>${STATE.searchResults.length} result${STATE.searchResults.length !== 1 ? "s" : ""}</span></div>`;
+        html += STATE.searchResults.length
+          ? STATE.searchResults.map(d => renderCardHtml(d, "s")).join("")
+          : `<div class="empty">No clean flights found. Try relaxing stops or changing dates.</div>`;
       }
       main.innerHTML = html;
     }
@@ -576,60 +490,143 @@
       const moat = STATE.data.moat || [];
       const main = document.getElementById("mainView");
       if (!moat.length) {
-        main.innerHTML = `<div class="empty">Your local fare moat fills automatically with every search & daily scan.</div>`;
+        main.innerHTML = `<div class="empty">Your local fare moat fills automatically with every search & scan.</div>`;
         return;
       }
-      let html = `<div class="section-note"><span>Local historical fare benchmarks</span><span>${moat.length} route buckets</span></div>`;
+      let html = `<div class="section-note"><span>Local historical fare benchmarks</span><span>${moat.length} buckets</span></div>`;
       for (const m of moat) {
         const range = Math.max(1, m.max - m.min);
         const pct = Math.max(8, Math.min(100, ((m.median - m.min) / range) * 100));
-        html += `
-          <div class="info-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h3>${m.route} · ${m.cabin}</h3>
-              <span class="route-code">n=${m.samples}</span>
-            </div>
-            <p>${m.trip_type} · Min vs Median vs Max observed</p>
-            <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
-            <div class="moat-nums"><span>Min ${fmtINR(m.min)}</span><span>Med ${fmtINR(m.median)}</span><span>Max ${fmtINR(m.max)}</span></div>
-          </div>`;
-      }
-      main.innerHTML = html;
-    }
-
-    function renderCommands() {
-      const main = document.getElementById("mainView");
-      const home = STATE.data.home_airport || "BLR";
-      const cmds = [
-        ["/daily", "Scan year-round across home & alt Indian hubs and push boarding-pass cards"],
-        ["/links", "Re-open tap-to-book buttons for the latest bulk deal batch"],
-        ["/deals asia 7", `Best 7-night round-trip cities & countries in Asia from ${home}`],
-        ["/search SIN 2027-03-10 business", "Compare Direct vs Connecting & get Deal Score"],
-        ["/book 1", "Confirm an option from your last search & fetch booking links"],
-        ["/check", "Run 4-stage verified check across all active 24×7 watches"],
-        ["/moat", "Inspect your accumulated local fare moat statistics"],
-      ];
-      let html = `<div class="info-card"><h3>Tap commands inside the bot chat</h3><p>This Mini App is hosted over free HTTPS with zero secrets exposed. Use these commands in Telegram anytime for live searches & private watches.</p></div>`;
-      for (const [c, desc] of cmds) {
-        html += `<div class="info-card" style="cursor:pointer" onclick="navigator.clipboard?.writeText('${c}'); tg?.showAlert && tg.showAlert('Copied: ${c}');">
-          <h3 style="font-family:ui-monospace,Menlo,monospace;color:#059669">${c}</h3>
-          <p>${desc}</p>
+        html += `<div class="info-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><h3>${m.route} · ${m.cabin}</h3><span class="route-code">n=${m.samples}</span></div>
+          <p>${m.trip_type} · Min / Median / Max observed</p>
+          <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <div class="moat-nums"><span>Min ${fmtINR(m.min)}</span><span>Med ${fmtINR(m.median)}</span><span>Max ${fmtINR(m.max)}</span></div>
         </div>`;
       }
       main.innerHTML = html;
     }
 
-    function toggleCard(id) {
-      STATE.openId = STATE.openId === id ? null : id;
+    function renderSettings() {
+      const main = document.getElementById("mainView");
+      const home = STATE.data.home_airport || "BLR";
+      main.innerHTML = renderNotice() + `
+        <div class="info-card">
+          <h3>Live Backend API Connection</h3>
+          <p style="margin-bottom:8px;">Connects this Mini App directly to your local <code>miniapp_server.py</code> (via Cloudflare Tunnel / HTTPS) for live <b>Fetch New Deals</b> & <b>Search Any Airport</b>.</p>
+          <div class="field">
+            <label>Live API HTTPS URL</label>
+            <input id="apiInp" value="${STATE.apiUrl}" placeholder="https://xxxx.trycloudflare.com" />
+          </div>
+          <button class="book-btn" onclick="saveApiUrl()">Save & Test Connection</button>
+        </div>
+        <div class="info-card">
+          <h3>Quick Telegram Bot Commands</h3>
+          <p>Tap any command to copy:</p>
+        </div>
+        ${[
+          ["/daily", "Scan year-round & send boarding-pass cards"],
+          ["/links", "Re-open tap-to-book picker for bulk deals"],
+          [`/deals asia 7`, `Best 7-night Asian round-trips from ${home}`],
+          ["/search DXB 2027-02-15 2027-02-20", "Direct vs Connecting + booking button"],
+          ["/check", "Verify all active 24×7 watches now"],
+        ].map(([c, d]) => `<div class="info-card" style="cursor:pointer" onclick="copyText('${c}','Copied: ${c}')"><h3 style="font-family:ui-monospace,Menlo,monospace;color:#059669">${c}</h3><p>${d}</p></div>`).join("")}
+      `;
+    }
+
+    function toggleCard(key) {
+      STATE.openKey = STATE.openKey === key ? null : key;
       if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-      renderDeals();
+      render();
+    }
+
+    async function saveApiUrl() {
+      const val = document.getElementById("apiInp").value.trim().replace(/\/+$/, "");
+      STATE.apiUrl = val;
+      localStorage.setItem("ift_api_url", val);
+      STATE.notice = null;
+      await connectAndLoad();
+      render();
+    }
+
+    async function refreshNewDeals() {
+      const btn = document.getElementById("refreshBtn");
+      btn.disabled = true;
+      btn.textContent = "↻ Scanning…";
+      STATE.notice = null;
+      try {
+        if (!STATE.apiUrl || !STATE.liveConnected) {
+          const r = await fetch("./data.json?t=" + Date.now());
+          STATE.data = await r.json();
+          STATE.notice = { kind: "", text: "Loaded latest saved feed. Connect your Live API URL (⚙️ Bot tab) for instant fresh Google Flights scans inside the app — or send <b>/daily</b> in Telegram." };
+        } else {
+          const r = await fetch(`${STATE.apiUrl}/api/refresh`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ send_telegram: false }),
+          });
+          const payload = await r.json();
+          if (!r.ok) throw new Error(payload.error || "Refresh failed");
+          STATE.data = payload;
+          STATE.tab = "deals";
+          STATE.notice = { kind: "ok", text: `Fresh live scan complete! Checked ${payload.refresh_summary?.probes || 12} year-round hub windows.` };
+        }
+      } catch (e) {
+        STATE.notice = { kind: "err", text: `Refresh error: ${e.message}` };
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "↻ Fetch New";
+        render();
+      }
+    }
+
+    async function runLiveSearch() {
+      STATE.notice = null;
+      const orig = (STATE.searchOrigin || "BLR").trim().toUpperCase();
+      if (!STATE.apiUrl || !STATE.liveConnected) {
+        const cmd = STATE.searchMode === "anywhere"
+          ? `/deals ${STATE.searchRegion} ${STATE.searchNights}`
+          : `/search ${STATE.searchDest} ${STATE.searchDate}${STATE.searchTrip === "one-way" ? " oneway" : " " + STATE.searchReturn} ${STATE.searchCabin}`;
+        copyText(cmd, `Live API offline — copied command: ${cmd}`);
+        STATE.notice = { kind: "", text: `Live API isn't connected right now. Copied <code>${cmd}</code> — paste it in the Telegram bot chat or connect your API in the <b>⚙️ Bot</b> tab!` };
+        render();
+        return;
+      }
+      STATE.searchBusy = true;
+      render();
+      try {
+        const endpoint = STATE.searchMode === "anywhere" ? "/api/deals" : "/api/search";
+        const body = STATE.searchMode === "anywhere"
+          ? { origin: orig, region: STATE.searchRegion, date: STATE.searchDate, one_way: STATE.searchTrip === "one-way", nights: STATE.searchNights, cabin: STATE.searchCabin, stops: STATE.searchStops }
+          : { origin: orig, destination: (STATE.searchDest || "DXB").toUpperCase(), date: STATE.searchDate, return_date: STATE.searchTrip === "round-trip" ? STATE.searchReturn : null, one_way: STATE.searchTrip === "one-way", cabin: STATE.searchCabin, stops: STATE.searchStops };
+        const r = await fetch(`${STATE.apiUrl}${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const payload = await r.json();
+        if (!r.ok) throw new Error(payload.error || "Search failed");
+        STATE.searchResults = payload.deals || [];
+        STATE.searchMeta = `${payload.origin}${payload.destination ? "→" + payload.destination : " → " + payload.region.toUpperCase()} (${payload.trip_type})`;
+        if (payload.junk_filtered > 0) STATE.searchMeta += ` · ${payload.junk_filtered} junk filtered`;
+      } catch (e) {
+        STATE.notice = { kind: "err", text: `Search error: ${e.message}` };
+        STATE.searchResults = null;
+      } finally {
+        STATE.searchBusy = false;
+        render();
+      }
     }
 
     function render() {
       document.getElementById("filterChips").style.display = STATE.tab === "deals" ? "flex" : "none";
+      document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.tab === STATE.tab));
+      const home = STATE.data.home_airport || "BLR";
+      document.getElementById("appTitle").textContent = `${home} Flight Deals`;
       if (STATE.tab === "deals") renderDeals();
+      else if (STATE.tab === "search") renderSearch();
       else if (STATE.tab === "moat") renderMoat();
-      else renderCommands();
+      else renderSettings();
     }
 
     document.getElementById("filterChips").addEventListener("click", (e) => {
@@ -638,39 +635,56 @@
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
       STATE.filter = btn.dataset.filter;
-      STATE.openId = null;
+      STATE.openKey = null;
       render();
     });
 
     document.querySelectorAll(".tab").forEach(t => {
       t.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-        t.classList.add("active");
         STATE.tab = t.dataset.tab;
+        STATE.notice = null;
         if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         render();
       });
     });
 
-    async function boot() {
+    async function loadAirports() {
       try {
-        const res = await fetch("./data.json?t=" + Date.now());
-        STATE.data = await res.json();
-      } catch (_) {
-        STATE.data = {
-          home_airport: "BLR",
-          updated_at: "demo",
-          deals: [],
-          moat: [],
-        };
-      }
-      const home = STATE.data.home_airport || "BLR";
-      document.getElementById("appTitle").textContent = `${home} Flight Deals`;
-      document.getElementById("homeBadge").textContent = `${home} HUB`;
-      render();
+        const src = STATE.liveConnected ? `${STATE.apiUrl}/api/airports` : "./airports.json";
+        const r = await fetch(src);
+        const j = await r.json();
+        STATE.airports = j.airports || [];
+        document.getElementById("indiaAirports").innerHTML = STATE.airports
+          .map(a => `<option value="${a.iata}">${a.iata} — ${a.city} (${a.state})</option>`).join("");
+      } catch (_) {}
     }
 
-    boot();
+    async function connectAndLoad() {
+      if (STATE.apiUrl) {
+        try {
+          const r = await fetch(`${STATE.apiUrl}/api/feed`);
+          if (r.ok) {
+            STATE.data = await r.json();
+            STATE.searchOrigin = STATE.data.home_airport || "BLR";
+            setLiveStatus(true, `Live · ${STATE.data.home_airport || "BLR"}`);
+            await loadAirports();
+            return;
+          }
+        } catch (_) {}
+      }
+      try {
+        const r = await fetch("./data.json?t=" + Date.now());
+        STATE.data = await r.json();
+        STATE.searchOrigin = STATE.data.home_airport || "BLR";
+      } catch (_) {}
+      setLiveStatus(false, STATE.apiUrl ? "API unreachable (static)" : "Static feed");
+      await loadAirports();
+    }
+
+    (async () => {
+      await connectAndLoad();
+      render();
+    })();
   </script>
 </body>
 </html>

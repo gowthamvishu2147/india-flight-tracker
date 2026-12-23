@@ -1,0 +1,706 @@
+{
+  "airports": [
+    {
+      "iata": "AGR",
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "AGX",
+      "city": "Agatti",
+      "state": "Lakshadweep",
+      "intl": false
+    },
+    {
+      "iata": "AIP",
+      "city": "Adampur / Jalandhar",
+      "state": "Punjab",
+      "intl": false
+    },
+    {
+      "iata": "AJL",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "intl": false
+    },
+    {
+      "iata": "AMD",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "intl": true
+    },
+    {
+      "iata": "ATQ",
+      "city": "Amritsar",
+      "state": "Punjab",
+      "intl": true
+    },
+    {
+      "iata": "AYJ",
+      "city": "Ayodhya",
+      "state": "Uttar Pradesh",
+      "intl": true
+    },
+    {
+      "iata": "BBI",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "intl": true
+    },
+    {
+      "iata": "BDQ",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "intl": false
+    },
+    {
+      "iata": "BEK",
+      "city": "Bareilly",
+      "state": "Uttar Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "BHJ",
+      "city": "Bhuj",
+      "state": "Gujarat",
+      "intl": false
+    },
+    {
+      "iata": "BHO",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "BHU",
+      "city": "Bhavnagar",
+      "state": "Gujarat",
+      "intl": false
+    },
+    {
+      "iata": "BKB",
+      "city": "Bikaner",
+      "state": "Rajasthan",
+      "intl": false
+    },
+    {
+      "iata": "BLR",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "intl": true
+    },
+    {
+      "iata": "BOM",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "intl": true
+    },
+    {
+      "iata": "BUP",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "intl": false
+    },
+    {
+      "iata": "CCJ",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "intl": true
+    },
+    {
+      "iata": "CCU",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "intl": true
+    },
+    {
+      "iata": "CDP",
+      "city": "Kadapa",
+      "state": "Andhra Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "CJB",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "intl": true
+    },
+    {
+      "iata": "CNN",
+      "city": "Kannur",
+      "state": "Kerala",
+      "intl": true
+    },
+    {
+      "iata": "COK",
+      "city": "Kochi",
+      "state": "Kerala",
+      "intl": true
+    },
+    {
+      "iata": "DBR",
+      "city": "Darbhanga",
+      "state": "Bihar",
+      "intl": false
+    },
+    {
+      "iata": "DED",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "intl": false
+    },
+    {
+      "iata": "DEL",
+      "city": "Delhi",
+      "state": "Delhi NCR",
+      "intl": true
+    },
+    {
+      "iata": "DGH",
+      "city": "Deoghar",
+      "state": "Jharkhand",
+      "intl": false
+    },
+    {
+      "iata": "DHM",
+      "city": "Dharamshala / Kangra",
+      "state": "Himachal Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "DIB",
+      "city": "Dibrugarh",
+      "state": "Assam",
+      "intl": false
+    },
+    {
+      "iata": "DIU",
+      "city": "Diu",
+      "state": "Dadra & Nagar Haveli and Daman & Diu",
+      "intl": false
+    },
+    {
+      "iata": "DMU",
+      "city": "Dimapur",
+      "state": "Nagaland",
+      "intl": false
+    },
+    {
+      "iata": "DXN",
+      "city": "Noida / Jewar",
+      "state": "Uttar Pradesh",
+      "intl": true
+    },
+    {
+      "iata": "GAU",
+      "city": "Guwahati",
+      "state": "Assam",
+      "intl": true
+    },
+    {
+      "iata": "GAY",
+      "city": "Gaya",
+      "state": "Bihar",
+      "intl": true
+    },
+    {
+      "iata": "GBI",
+      "city": "Kalaburagi",
+      "state": "Karnataka",
+      "intl": false
+    },
+    {
+      "iata": "GOI",
+      "city": "Goa (Dabolim)",
+      "state": "Goa",
+      "intl": true
+    },
+    {
+      "iata": "GOP",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "GOX",
+      "city": "Goa (Mopa)",
+      "state": "Goa",
+      "intl": true
+    },
+    {
+      "iata": "GWL",
+      "city": "Gwalior",
+      "state": "Madhya Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "HBX",
+      "city": "Hubballi",
+      "state": "Karnataka",
+      "intl": false
+    },
+    {
+      "iata": "HGI",
+      "city": "Itanagar (Hollongi)",
+      "state": "Arunachal Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "HJR",
+      "city": "Khajuraho",
+      "state": "Madhya Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "HSR",
+      "city": "Rajkot (Hirasar)",
+      "state": "Gujarat",
+      "intl": true
+    },
+    {
+      "iata": "HSS",
+      "city": "Hisar",
+      "state": "Haryana",
+      "intl": false
+    },
+    {
+      "iata": "HYD",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "intl": true
+    },
+    {
+      "iata": "IDR",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "intl": true
+    },
+    {
+      "iata": "IMF",
+      "city": "Imphal",
+      "state": "Manipur",
+      "intl": true
+    },
+    {
+      "iata": "ISK",
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "intl": false
+    },
+    {
+      "iata": "IXA",
+      "city": "Agartala",
+      "state": "Tripura",
+      "intl": false
+    },
+    {
+      "iata": "IXB",
+      "city": "Bagdogra / Siliguri",
+      "state": "West Bengal",
+      "intl": true
+    },
+    {
+      "iata": "IXC",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "intl": true
+    },
+    {
+      "iata": "IXD",
+      "city": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "IXE",
+      "city": "Mangaluru",
+      "state": "Karnataka",
+      "intl": true
+    },
+    {
+      "iata": "IXG",
+      "city": "Belagavi",
+      "state": "Karnataka",
+      "intl": false
+    },
+    {
+      "iata": "IXH",
+      "city": "Kailashahar",
+      "state": "Tripura",
+      "intl": false
+    },
+    {
+      "iata": "IXI",
+      "city": "Lilabari",
+      "state": "Assam",
+      "intl": false
+    },
+    {
+      "iata": "IXJ",
+      "city": "Jammu",
+      "state": "Jammu & Kashmir",
+      "intl": false
+    },
+    {
+      "iata": "IXK",
+      "city": "Keshod",
+      "state": "Gujarat",
+      "intl": false
+    },
+    {
+      "iata": "IXL",
+      "city": "Leh",
+      "state": "Ladakh",
+      "intl": false
+    },
+    {
+      "iata": "IXM",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "intl": true
+    },
+    {
+      "iata": "IXN",
+      "city": "Khowai",
+      "state": "Tripura",
+      "intl": false
+    },
+    {
+      "iata": "IXP",
+      "city": "Pathankot",
+      "state": "Punjab",
+      "intl": false
+    },
+    {
+      "iata": "IXR",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "intl": false
+    },
+    {
+      "iata": "IXS",
+      "city": "Silchar",
+      "state": "Assam",
+      "intl": false
+    },
+    {
+      "iata": "IXU",
+      "city": "Chhatrapati Sambhajinagar",
+      "state": "Maharashtra",
+      "intl": false
+    },
+    {
+      "iata": "IXV",
+      "city": "Along",
+      "state": "Arunachal Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "IXW",
+      "city": "Jamshedpur",
+      "state": "Jharkhand",
+      "intl": false
+    },
+    {
+      "iata": "IXY",
+      "city": "Kandla",
+      "state": "Gujarat",
+      "intl": false
+    },
+    {
+      "iata": "IXZ",
+      "city": "Port Blair",
+      "state": "Andaman & Nicobar",
+      "intl": true
+    },
+    {
+      "iata": "JAI",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "intl": true
+    },
+    {
+      "iata": "JDH",
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "intl": false
+    },
+    {
+      "iata": "JLR",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "JRG",
+      "city": "Jharsuguda",
+      "state": "Odisha",
+      "intl": false
+    },
+    {
+      "iata": "JRH",
+      "city": "Jorhat",
+      "state": "Assam",
+      "intl": false
+    },
+    {
+      "iata": "JSA",
+      "city": "Jaisalmer",
+      "state": "Rajasthan",
+      "intl": false
+    },
+    {
+      "iata": "KJB",
+      "city": "Kurnool",
+      "state": "Andhra Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "KLH",
+      "city": "Kolhapur",
+      "state": "Maharashtra",
+      "intl": false
+    },
+    {
+      "iata": "KNU",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "KQH",
+      "city": "Kishangarh / Ajmer",
+      "state": "Rajasthan",
+      "intl": false
+    },
+    {
+      "iata": "KTU",
+      "city": "Kota",
+      "state": "Rajasthan",
+      "intl": false
+    },
+    {
+      "iata": "KUU",
+      "city": "Kullu / Bhuntar",
+      "state": "Himachal Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "LKO",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "intl": true
+    },
+    {
+      "iata": "LUH",
+      "city": "Ludhiana",
+      "state": "Punjab",
+      "intl": false
+    },
+    {
+      "iata": "MAA",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "intl": true
+    },
+    {
+      "iata": "MYQ",
+      "city": "Mysuru",
+      "state": "Karnataka",
+      "intl": false
+    },
+    {
+      "iata": "NAG",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "intl": true
+    },
+    {
+      "iata": "NDC",
+      "city": "Nanded",
+      "state": "Maharashtra",
+      "intl": false
+    },
+    {
+      "iata": "NMI",
+      "city": "Navi Mumbai",
+      "state": "Maharashtra",
+      "intl": true
+    },
+    {
+      "iata": "PAB",
+      "city": "Bilaspur",
+      "state": "Chhattisgarh",
+      "intl": false
+    },
+    {
+      "iata": "PAT",
+      "city": "Patna",
+      "state": "Bihar",
+      "intl": false
+    },
+    {
+      "iata": "PBD",
+      "city": "Porbandar",
+      "state": "Gujarat",
+      "intl": false
+    },
+    {
+      "iata": "PGH",
+      "city": "Pantnagar",
+      "state": "Uttarakhand",
+      "intl": false
+    },
+    {
+      "iata": "PNQ",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "intl": true
+    },
+    {
+      "iata": "PNY",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "intl": false
+    },
+    {
+      "iata": "PYG",
+      "city": "Pakyong / Gangtok",
+      "state": "Sikkim",
+      "intl": false
+    },
+    {
+      "iata": "RJA",
+      "city": "Rajahmundry",
+      "state": "Andhra Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "RPR",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "intl": false
+    },
+    {
+      "iata": "RQY",
+      "city": "Shivamogga",
+      "state": "Karnataka",
+      "intl": false
+    },
+    {
+      "iata": "RUP",
+      "city": "Rupsi",
+      "state": "Assam",
+      "intl": false
+    },
+    {
+      "iata": "SHL",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "intl": false
+    },
+    {
+      "iata": "SLV",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "SSE",
+      "city": "Solapur",
+      "state": "Maharashtra",
+      "intl": false
+    },
+    {
+      "iata": "STV",
+      "city": "Surat",
+      "state": "Gujarat",
+      "intl": true
+    },
+    {
+      "iata": "SXR",
+      "city": "Srinagar",
+      "state": "Jammu & Kashmir",
+      "intl": true
+    },
+    {
+      "iata": "SXV",
+      "city": "Salem",
+      "state": "Tamil Nadu",
+      "intl": false
+    },
+    {
+      "iata": "TCR",
+      "city": "Thoothukudi",
+      "state": "Tamil Nadu",
+      "intl": false
+    },
+    {
+      "iata": "TEI",
+      "city": "Tezu",
+      "state": "Arunachal Pradesh",
+      "intl": false
+    },
+    {
+      "iata": "TEZ",
+      "city": "Tezpur",
+      "state": "Assam",
+      "intl": false
+    },
+    {
+      "iata": "TIR",
+      "city": "Tirupati",
+      "state": "Andhra Pradesh",
+      "intl": true
+    },
+    {
+      "iata": "TRV",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "intl": true
+    },
+    {
+      "iata": "TRZ",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "intl": true
+    },
+    {
+      "iata": "UDR",
+      "city": "Udaipur",
+      "state": "Rajasthan",
+      "intl": false
+    },
+    {
+      "iata": "VDY",
+      "city": "Vidyanagar / Hampi",
+      "state": "Karnataka",
+      "intl": false
+    },
+    {
+      "iata": "VGA",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "intl": true
+    },
+    {
+      "iata": "VNS",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "intl": true
+    },
+    {
+      "iata": "VTZ",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "intl": true
+    },
+    {
+      "iata": "ZER",
+      "city": "Ziro",
+      "state": "Arunachal Pradesh",
+      "intl": false
+    }
+  ]
+}
