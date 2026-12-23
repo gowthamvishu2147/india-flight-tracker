@@ -1,0 +1,15 @@
+# Secrets & local runtime state (NEVER commit)
+config.json
+.env
+*.db
+*.sqlite*
+*.log
+cards/
+last_search.json
+
+# Python & OS
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

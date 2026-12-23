@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Deep aviation midnight navy radial backdrop -->
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#14325C"/>
+      <stop offset="55%" stop-color="#0A1B33"/>
+      <stop offset="100%" stop-color="#050D1A"/>
+    </radialGradient>
+
+    <!-- Soft emerald radar glow behind upper-right deal pulse -->
+    <radialGradient id="pulseGlow" cx="68%" cy="32%" r="32%">
+      <stop offset="0%" stop-color="#22E5A0" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Sweeping radar cone -->
+    <linearGradient id="sweep" x1="50%" y1="50%" x2="88%" y2="18%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.0"/>
+      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#22E5A0" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <!-- Crisp metallic white-cyan gradient for the jet -->
+    <linearGradient id="planeGrad" x1="25%" y1="75%" x2="80%" y2="20%">
+      <stop offset="0%" stop-color="#D7E6F7"/>
+      <stop offset="55%" stop-color="#F8FBFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <!-- Subtle drop shadow for jet depth -->
+    <filter id="jetShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020812" flood-opacity="0.6"/>
+    </filter>
+
+    <!-- Glow for the deal beacon dot -->
+    <filter id="beaconGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Contrail fade -->
+    <linearGradient id="trail" x1="278" y1="730" x2="408" y2="584" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#22E5A0" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Accent gold-amber rim ring -->
+    <linearGradient id="rimGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#22E5A0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full square background (Telegram masks to circle safely) -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#pulseGlow)"/>
+
+  <!-- Concentric precision radar rings -->
+  <circle cx="512" cy="512" r="420" fill="none" stroke="url(#rimGrad)" stroke-width="5"/>
+  <circle cx="512" cy="512" r="320" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="3"/>
+  <circle cx="512" cy="512" r="215" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="14 14"/>
+  <circle cx="512" cy="512" r="110" fill="none" stroke="#22E5A0" stroke-opacity="0.20" stroke-width="2.5"/>
+
+  <!-- Subtle crosshair hairlines -->
+  <line x1="512" y1="92" x2="512" y2="932" stroke="#38BDF8" stroke-opacity="0.09" stroke-width="2"/>
+  <line x1="92" y1="512" x2="932" y2="512" stroke="#38BDF8" stroke-opacity="0.09" stroke-width="2"/>
+
+  <!-- Radar sweep wedge -->
+  <path d="M512 512 L512 92 A420 420 0 0 1 838 248 Z" fill="url(#sweep)"/>
+
+  <!-- Great-circle flight path: solid contrail behind jet, dashed ahead to deal beacon -->
+  <path d="M 278 730 Q 345 648 408 584" fill="none" stroke="url(#trail)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 622 372 Q 674 328 712 302" fill="none" stroke="#22E5A0" stroke-opacity="0.82" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 18"/>
+
+  <!-- Origin dot (subtle cyan — BLR) -->
+  <circle cx="278" cy="730" r="18" fill="#38BDF8" fill-opacity="0.28"/>
+  <circle cx="278" cy="730" r="10" fill="#7DD3FC"/>
+
+  <!-- Destination Deal Beacon (vibrant emerald + amber ring) -->
+  <circle cx="732" cy="290" r="36" fill="#22E5A0" fill-opacity="0.22" filter="url(#beaconGlow)"/>
+  <circle cx="732" cy="290" r="24" fill="none" stroke="#22E5A0" stroke-opacity="0.7" stroke-width="3.5"/>
+  <circle cx="732" cy="290" r="13" fill="#4ADE80" filter="url(#beaconGlow)"/>
+
+  <!-- Sleek geometric commercial jet silhouette heading NE toward the beacon -->
+  <g transform="translate(502, 492) rotate(45) scale(1.16)" filter="url(#jetShadow)">
+    <!-- Fuselage + nose + tail -->
+    <path d="M 0 -175
+             C 18 -175 26 -140 26 -90
+             L 26 -25
+             L 175 68
+             L 175 102
+             L 26 52
+             L 24 128
+             L 78 164
+             L 78 190
+             L 0 164
+             L -78 190
+             L -78 164
+             L -24 128
+             L -26 52
+             L -175 102
+             L -175 68
+             L -26 -25
+             L -26 -90
+             C -26 -140 -18 -175 0 -175 Z"
+          fill="url(#planeGrad)"/>
+    <!-- Crisp cockpit & wing highlight accents -->
+    <path d="M 0 -150 C 9 -150 13 -132 13 -114 C 6 -120 -6 -120 -13 -114 C -13 -132 -9 -150 0 -150 Z"
+          fill="#0A1B33" fill-opacity="0.55"/>
+    <!-- Subtle left wing shade for 3D depth -->
+    <path d="M -26 -25 L -175 68 L -175 102 L -26 52 Z" fill="#94B6DC" fill-opacity="0.32"/>
+    <path d="M -24 128 L -78 164 L -78 190 L 0 164 Z" fill="#94B6DC" fill-opacity="0.32"/>
+  </g>
+</svg>

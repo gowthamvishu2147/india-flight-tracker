@@ -1,0 +1,14 @@
+{
+  "home_airport": "BLR",
+  "alt_airports": ["MAA", "HYD", "COK", "BOM", "DEL"],
+  "default_nights": 5,
+  "default_currency": "INR",
+  "junk_filter": "balanced",
+  "min_savings_inr": 3000.0,
+  "min_savings_pct": 10.0,
+  "alert_cooldown_hours": 24.0,
+  "notify_enabled": false,
+  "telegram_bot_token": "",
+  "telegram_chat_id": "",
+  "webhook_url": ""
+}
