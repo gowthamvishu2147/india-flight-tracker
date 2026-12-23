@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Lightweight, chat-ID-locked interactive Telegram bot for India Flight Tracker.
+"""Interactive, chat-ID-locked Telegram bot for India Flight Tracker.
 
-Runs via Telegram long polling (`getUpdates`, zero open ports, zero paid APIs).
-Only responds to the configured `telegram_chat_id` in ~/.local/share/india-flight-tracker/config.json.
+Supports tappable Inline Keyboard buttons so whenever bulk deals or search results
+are shared, you can tap any deal (or /links / /book <id>) to get exact booking links.
 """
 
 from __future__ import annotations
 
 import json
-import os
 import plistlib
 import subprocess
 import sys
@@ -22,6 +21,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 CLI_PATH = str(SCRIPT_DIR / "flight_tracker.py")
 DATA_DIR = Path.home() / ".local" / "share" / "india-flight-tracker"
 CONFIG_PATH = DATA_DIR / "config.json"
+SHARED_DEALS_PATH = DATA_DIR / "shared_deals.json"
+LAST_SEARCH_PATH = DATA_DIR / "last_search.json"
 PYTHON_BIN = str(DATA_DIR / "venv" / "bin" / "python")
 BOT_LABEL = "com.indiaflighttracker.telegrambot"
 BOT_PLIST = Path.home() / "Library" / "LaunchAgents" / f"{BOT_LABEL}.plist"
@@ -29,6 +30,34 @@ BOT_PLIST = Path.home() / "Library" / "LaunchAgents" / f"{BOT_LABEL}.plist"
 
 def load_cfg() -> dict[str, Any]:
     return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def load_json_safe(path: Path) -> dict[str, Any] | None:
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def fmt_inr(amount: float | None, currency: str = "INR") -> str:
+    if amount is None:
+        return "N/A"
+    if currency.upper() != "INR":
+        return f"{currency.upper()} {amount:,.0f}"
+    n = int(round(amount))
+    s = str(abs(n))
+    if len(s) > 3:
+        last3, rest = s[-3:], s[:-3]
+        groups = []
+        while len(rest) > 2:
+            groups.insert(0, rest[-2:])
+            rest = rest[:-2]
+        if rest:
+            groups.insert(0, rest)
+        s = ",".join(groups) + "," + last3
+    return f"₹{s}"
 
 
 def tg_call(token: str, method: str, payload: dict[str, Any] | None = None, timeout: int = 35) -> dict[str, Any]:
@@ -40,32 +69,30 @@ def tg_call(token: str, method: str, payload: dict[str, Any] | None = None, time
         return json.loads(resp.read().decode("utf-8"))
 
 
-def send_reply(token: str, chat_id: str, text: str) -> None:
+def send_reply(
+    token: str,
+    chat_id: str,
+    text: str,
+    reply_markup: dict[str, Any] | None = None,
+) -> None:
     chunks = [text[i : i + 3800] for i in range(0, len(text), 3800)] or ["(empty)"]
-    for chunk in chunks:
+    for idx, chunk in enumerate(chunks):
+        payload: dict[str, Any] = {
+            "chat_id": chat_id,
+            "text": chunk,
+            "disable_web_page_preview": True,
+        }
+        if reply_markup and idx == len(chunks) - 1:
+            payload["reply_markup"] = reply_markup
         try:
-            tg_call(
-                token,
-                "sendMessage",
-                {
-                    "chat_id": chat_id,
-                    "text": chunk,
-                    "disable_web_page_preview": True,
-                },
-                timeout=15,
-            )
+            tg_call(token, "sendMessage", payload, timeout=15)
         except Exception as exc:
             print(f"[send_reply error] {exc}", file=sys.stderr, flush=True)
 
 
 def run_cli(args: list[str], timeout: int = 120) -> str:
     try:
-        res = subprocess.run(
-            [PYTHON_BIN, CLI_PATH, *args],
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
+        res = subprocess.run([PYTHON_BIN, CLI_PATH, *args], capture_output=True, text=True, timeout=timeout)
         out = (res.stdout or "").strip()
         err = (res.stderr or "").strip()
         if res.returncode != 0 and not out:
@@ -78,25 +105,126 @@ def run_cli(args: list[str], timeout: int = 120) -> str:
 
 
 HELP_TEXT = (
-    "India Flight Deals Radar (Round-Trip Default)\n"
-    "---------------------------------------------\n"
-    "/deals [region] [nights]  — Best cities & countries from your home airport\n"
-    "   e.g. /deals  or  /deals asia 7  or  /deals india 4\n"
-    "/daily                    — Year-round deal cards (all India hubs + links!)\n"
+    "BLR Flight Deals Radar (Round-Trip Default)\n"
+    "-------------------------------------------\n"
+    "/daily                    — Year-round deal cards + tap-to-book picker\n"
+    "/links                    — Select any deal from the latest bulk batch\n"
+    "/deals [region] [nights]  — Best cities & countries from BLR\n"
     "/search <DEST> <DATE> [RETURN|oneway] [CABIN]\n"
     "   e.g. /search DXB 2027-02-15 2027-02-20\n"
     "   e.g. /search SIN 2027-03-10 business\n"
-    "   e.g. /search DEL 2027-02-10 oneway\n"
-    "/book <id>                — Confirm last search option & get booking links\n"
+    "/book <id>                — Confirm last search option & get booking link\n"
     "/watches                  — List active 24x7 watches\n"
     "/check                    — Run verified check on all watches now\n"
     "/addwatch <NAME> <DEST> <DATE> [RETURN] [TARGET]\n"
-    "   e.g. /addwatch GoBali DPS 2027-05-10 2027-05-17 30000\n"
     "/alerts                   — Recent verified deal alerts\n"
     "/moat [route]             — Local fare moat stats (e.g. /moat BLR-SIN)\n"
     "/status                   — Config & 24x7 watcher status\n"
     "/help                     — Show this menu"
 )
+
+
+def send_bulk_picker(token: str, chat_id: str) -> None:
+    data = load_json_safe(SHARED_DEALS_PATH)
+    deals = (data or {}).get("deals") or []
+    if not deals:
+        send_reply(token, chat_id, "No bulk deal batch saved yet. Tap /daily to scan & get deal cards!")
+        return
+    keyboard = [
+        [
+            {
+                "text": f"#{d['id']} {d['origin']}→{d['destination']} {d.get('city', '')} ({fmt_inr(d.get('price'))})",
+                "callback_data": f"deal:{d['id']}",
+            }
+        ]
+        for d in deals
+    ]
+    keyboard.append([{"text": "📎 Get All Booking Links", "callback_data": "deal:all"}])
+    lines = [f"Latest bulk deals ({data.get('saved_at', '')}) — tap one for its booking link:"]
+    for d in deals:
+        alt_tag = " [ALT]" if d.get("is_alt_airport") else ""
+        lines.append(f"#{d['id']} {d['origin']}→{d['destination']} ({d.get('city', '')}) — {fmt_inr(d.get('price'))}{alt_tag} · {d.get('depart_date')} ⇄ {d.get('return_date') or 'OW'}")
+    send_reply(token, chat_id, "\n".join(lines), reply_markup={"inline_keyboard": keyboard})
+
+
+def handle_deal_callback(token: str, chat_id: str, data_key: str) -> None:
+    """Respond to tapped inline button for bulk deals (`deal:<id>` / `deal:all`) or search (`book:<id>`)."""
+    if data_key.startswith("book:"):
+        opt_id = data_key.split(":", 1)[1]
+        if opt_id == "all":
+            saved = load_json_safe(LAST_SEARCH_PATH) or {}
+            opts = saved.get("options") or []
+            if not opts:
+                send_reply(token, chat_id, "No saved search options found.")
+                return
+            lines = ["All booking links from your last search:"]
+            for o in opts[:6]:
+                lines.append(f"\n#{o['option_id']} {o['origin']}→{o['destination']} {fmt_inr(o.get('price'), o.get('currency', 'INR'))} ({o.get('primary_airline') or ''})\n{o.get('booking_deep_link', '')}")
+            send_reply(token, chat_id, "\n".join(lines))
+            return
+        send_reply(token, chat_id, f"Fetching confirmed booking links for option #{opt_id}…")
+        out = run_cli(["book", opt_id, "--json"], timeout=60)
+        try:
+            payload = json.loads(out)
+            it = payload["confirmed_itinerary"]
+            url = payload["google_flights_booking_url"]
+            vendors = payload.get("vendor_booking_options") or []
+            lines = [
+                f"Confirmed #{opt_id}: {it['origin']}→{it['destination']} ({it['depart_date']}"
+                f"{' ⇄ ' + it['return_date'] if it.get('return_date') else ''})",
+                f"Fare: {fmt_inr(it.get('price'), it.get('currency', 'INR'))} · {it.get('primary_airline') or ''} · {it.get('cabin', '').title()}",
+            ]
+            buttons = [[{"text": "✈️ Open Google Flights Booking", "url": url}]]
+            for v in vendors[:3]:
+                tag = "DIRECT" if v.get("is_airline_direct") else "OTA"
+                lines.append(f"• [{tag}] {v['vendor']}: {fmt_inr(v.get('price'), v.get('currency', 'INR'))}")
+                if v.get("booking_url"):
+                    buttons.append([{"text": f"Book via {v['vendor']} ({fmt_inr(v.get('price'))})", "url": v["booking_url"]}])
+            lines.append(f"\n{url}")
+            send_reply(token, chat_id, "\n".join(lines), reply_markup={"inline_keyboard": buttons})
+        except Exception:
+            send_reply(token, chat_id, out)
+        return
+
+    # Bulk deals batch (`deal:<id>` or `deal:all`)
+    saved = load_json_safe(SHARED_DEALS_PATH) or {}
+    deals = saved.get("deals") or []
+    if not deals:
+        send_reply(token, chat_id, "No bulk deal batch found. Run /daily to generate fresh cards!")
+        return
+
+    target = data_key.split(":", 1)[1]
+    if target == "all":
+        lines = ["All booking links from the latest bulk batch:"]
+        buttons = []
+        for d in deals:
+            url = d.get("booking_url") or ""
+            alt_tag = " [ALT]" if d.get("is_alt_airport") else ""
+            lines.append(
+                f"\n#{d['id']} {d['origin']}→{d['destination']} ({d.get('city', '')}){alt_tag} — "
+                f"{fmt_inr(d.get('price'))} · {d.get('depart_date')} ⇄ {d.get('return_date') or 'OW'}\n{url}"
+            )
+            if url:
+                buttons.append([{"text": f"✈️ Book #{d['id']} {d['origin']}→{d['destination']} ({fmt_inr(d.get('price'))})", "url": url}])
+        send_reply(token, chat_id, "\n".join(lines), reply_markup={"inline_keyboard": buttons} if buttons else None)
+        return
+
+    match = [d for d in deals if str(d.get("id")) == str(target)]
+    if not match:
+        send_reply(token, chat_id, f"Deal #{target} not found. Tap /links to see the latest batch.")
+        return
+    d = match[0]
+    url = d.get("booking_url") or ""
+    alt_line = f"\nAlt-airport deal: depart {d['origin']} (net save {fmt_inr(d['net_savings'])})" if (d.get("is_alt_airport") and d.get("net_savings")) else ""
+    text = (
+        f"Booking Link for Deal #{d['id']}: {d['origin']} → {d['destination']} ({d.get('city', '')})\n"
+        f"Fare: {fmt_inr(d.get('price'))} · {d.get('cabin', 'economy').title()} · {d.get('airline') or ''}\n"
+        f"Dates: {d.get('depart_date')} ⇄ {d.get('return_date') or 'one-way'}\n"
+        f"Verdict: {d.get('verdict', '')} ({d.get('score', '-')}/100){alt_line}\n\n"
+        f"{url}"
+    )
+    markup = {"inline_keyboard": [[{"text": f"✈️ Open Booking Page ({fmt_inr(d.get('price'))})", "url": url}]]} if url else None
+    send_reply(token, chat_id, text, reply_markup=markup)
 
 
 def handle_command(token: str, chat_id: str, raw_text: str) -> None:
@@ -108,21 +236,18 @@ def handle_command(token: str, chat_id: str, raw_text: str) -> None:
 
     if cmd in ("/start", "/help"):
         send_reply(token, chat_id, HELP_TEXT)
+    elif cmd == "/links":
+        send_bulk_picker(token, chat_id)
     elif cmd == "/status":
-        cfg_txt = run_cli(["config", "show"], timeout=15)
-        dm_txt = run_cli(["daemon", "status"], timeout=15)
-        send_reply(token, chat_id, f"{cfg_txt}\n\n{dm_txt}")
+        send_reply(token, chat_id, f"{run_cli(['config', 'show'], 15)}\n\n{run_cli(['daemon', 'status'], 15)}")
     elif cmd == "/watches":
-        send_reply(token, chat_id, run_cli(["watch", "list"], timeout=15))
+        send_reply(token, chat_id, run_cli(["watch", "list"], 15))
     elif cmd == "/alerts":
-        send_reply(token, chat_id, run_cli(["alerts", "list", "--limit", "10"], timeout=15))
+        send_reply(token, chat_id, run_cli(["alerts", "list", "--limit", "10"], 15))
     elif cmd == "/moat":
-        cli_args = ["moat"]
-        if args:
-            cli_args += ["--route", args[0].upper()]
-        send_reply(token, chat_id, run_cli(cli_args, timeout=15))
+        send_reply(token, chat_id, run_cli(["moat", *(["--route", args[0].upper()] if args else [])], 15))
     elif cmd == "/daily":
-        send_reply(token, chat_id, "Scanning year-round deals across your home & other India hubs and generating boarding-pass cards… (~60s)")
+        send_reply(token, chat_id, "Scanning year-round deals across your home & India hubs and generating cards with tap-to-book buttons… (~45s)")
         try:
             r = subprocess.run([PYTHON_BIN, str(SCRIPT_DIR / "daily_digest.py"), "run", "--top", "3", "--send", "--max-probes", "14"], capture_output=True, text=True, timeout=240)
             if r.returncode != 0:
@@ -137,8 +262,8 @@ def handle_command(token: str, chat_id: str, raw_text: str) -> None:
                 cli_args += ["--nights", args[1]]
         elif len(args) >= 1 and args[0].isdigit():
             cli_args += ["--nights", args[0]]
-        send_reply(token, chat_id, "Checking live round-trip deals from your home airport…")
-        send_reply(token, chat_id, run_cli(cli_args, timeout=120))
+        send_reply(token, chat_id, "Checking live round-trip deals…")
+        send_reply(token, chat_id, run_cli(cli_args, 120))
     elif cmd == "/search":
         if len(args) < 2:
             send_reply(token, chat_id, "Usage: /search <DEST> <YYYY-MM-DD> [RETURN|oneway] [economy|premium-economy|business|first|all]")
@@ -153,17 +278,24 @@ def handle_command(token: str, chat_id: str, raw_text: str) -> None:
                 cli_args += ["--class", tl]
             elif len(tok) == 10 and tok[4] == "-":
                 cli_args += ["--return", tok]
-        send_reply(token, chat_id, f"Searching {load_cfg().get('home_airport', 'HOME')} → {dest} ({dep})…")
-        send_reply(token, chat_id, run_cli(cli_args, timeout=90))
-    elif cmd == "/book":
+        send_reply(token, chat_id, f"Searching → {dest} ({dep})…")
+        out = run_cli(cli_args, 90)
+        # Attach inline booking buttons matching saved options!
+        saved = load_json_safe(LAST_SEARCH_PATH) or {}
+        opts = saved.get("options") or []
+        markup = None
+        if opts:
+            row = [{"text": f"Book #{o['option_id']} ({fmt_inr(o.get('price'))})", "callback_data": f"book:{o['option_id']}"} for o in opts[:3]]
+            markup = {"inline_keyboard": [row, [{"text": "📎 All Search Links", "callback_data": "book:all"}]]}
+        send_reply(token, chat_id, out, reply_markup=markup)
+    elif cmd in ("/book", "/select"):
         if not args or not args[0].isdigit():
-            send_reply(token, chat_id, run_cli(["book", "--list"], timeout=15))
+            send_bulk_picker(token, chat_id)
             return
-        send_reply(token, chat_id, f"Fetching confirmed booking links for option #{args[0]}…")
-        send_reply(token, chat_id, run_cli(["book", args[0]], timeout=60))
+        handle_deal_callback(token, chat_id, f"deal:{args[0]}" if load_json_safe(SHARED_DEALS_PATH) and not load_json_safe(LAST_SEARCH_PATH) else f"book:{args[0]}")
     elif cmd == "/check":
         send_reply(token, chat_id, "Running verified watch check across your routes…")
-        send_reply(token, chat_id, run_cli(["watch", "check", "--verify"], timeout=180))
+        send_reply(token, chat_id, run_cli(["watch", "check", "--verify"], 180))
     elif cmd == "/addwatch":
         if len(args) < 3:
             send_reply(token, chat_id, "Usage: /addwatch <NAME> <DEST> <DATE> [RETURN] [TARGET_INR]")
@@ -175,7 +307,7 @@ def handle_command(token: str, chat_id: str, raw_text: str) -> None:
                 cli_args += ["--return", tok]
             elif tok.isdigit():
                 cli_args += ["--target", tok]
-        send_reply(token, chat_id, run_cli(cli_args, timeout=20))
+        send_reply(token, chat_id, run_cli(cli_args, 20))
     else:
         send_reply(token, chat_id, "Unknown command. Send /help to see all options.")
 
@@ -189,7 +321,6 @@ def run_polling() -> None:
         sys.exit(1)
 
     offset = 0
-    # Skip old backlog on startup
     try:
         init = tg_call(token, "getUpdates", {"timeout": 1}, timeout=10)
         results = init.get("result", [])
@@ -198,19 +329,33 @@ def run_polling() -> None:
     except Exception:
         pass
 
-    print(f"Telegram bot listener started (locked to chat_id={allowed_chat}).", flush=True)
+    print(f"Telegram bot listener started (locked to chat_id={allowed_chat}, inline buttons ON).", flush=True)
     while True:
         try:
             upd = tg_call(token, "getUpdates", {"offset": offset, "timeout": 25}, timeout=35)
             for item in upd.get("result", []):
                 offset = int(item["update_id"]) + 1
-                msg = item.get("message") or {}
-                chat = msg.get("chat") or {}
-                cid = str(chat.get("id") or "")
-                text = (msg.get("text") or "").strip()
-                if cid != allowed_chat or not text:
+
+                # Handle Inline Keyboard button taps!
+                cb = item.get("callback_query")
+                if cb:
+                    cb_id = cb.get("id")
+                    cb_msg = cb.get("message") or {}
+                    cb_chat = str((cb_msg.get("chat") or {}).get("id") or "")
+                    cb_data = str(cb.get("data") or "")
+                    try:
+                        tg_call(token, "answerCallbackQuery", {"callback_query_id": cb_id}, timeout=8)
+                    except Exception:
+                        pass
+                    if cb_chat == allowed_chat and cb_data:
+                        handle_deal_callback(token, cb_chat, cb_data)
                     continue
-                handle_command(token, cid, text)
+
+                msg = item.get("message") or {}
+                cid = str((msg.get("chat") or {}).get("id") or "")
+                text = (msg.get("text") or "").strip()
+                if cid == allowed_chat and text:
+                    handle_command(token, cid, text)
         except urllib.error.URLError:
             time.sleep(5)
         except TimeoutError:
@@ -236,21 +381,15 @@ def install_launchd() -> None:
         plistlib.dump(plist, fh)
     subprocess.run(["launchctl", "unload", str(BOT_PLIST)], check=False, capture_output=True)
     res = subprocess.run(["launchctl", "load", str(BOT_PLIST)], check=False, capture_output=True, text=True)
-    print(json.dumps({"label": BOT_LABEL, "plist": str(BOT_PLIST), "loaded": res.returncode == 0, "stderr": res.stderr.strip() or None}, indent=2))
+    print(json.dumps({"label": BOT_LABEL, "loaded": res.returncode == 0, "stderr": res.stderr.strip() or None}, indent=2))
 
 
 def configure_profile() -> None:
     cfg = load_cfg()
     token = cfg["telegram_bot_token"]
-    chat_id = str(cfg["telegram_chat_id"])
-
     home = str(cfg.get("home_airport") or "India").upper()
     name_res = tg_call(token, "setMyName", {"name": f"{home} Flight Deals"})
-    short_res = tg_call(
-        token,
-        "setMyShortDescription",
-        {"short_description": f"24×7 {home} round-trip flight deal radar · Real fare moat · Junk-free INR alerts"},
-    )
+    short_res = tg_call(token, "setMyShortDescription", {"short_description": f"24×7 {home} round-trip flight deal radar · Real fare moat · Junk-free INR alerts"})
     desc_res = tg_call(
         token,
         "setMyDescription",
@@ -261,8 +400,7 @@ def configure_profile() -> None:
                 "• Direct vs Connecting + all 4 cabins\n"
                 "• Local fare moat & judgement calls (BOOK NOW / WAIT)\n"
                 "• Filters junk layovers & prevents false alarms\n"
-                "• Net-positive alt-airport alerts across Indian hubs\n"
-                "• Boarding-pass deal cards with booking links"
+                "• Tap any shared deal button to get instant booking links"
             )
         },
     )
@@ -271,7 +409,8 @@ def configure_profile() -> None:
         "setMyCommands",
         {
             "commands": [
-                {"command": "daily", "description": "Year-round deal cards + booking links"},
+                {"command": "daily", "description": "Year-round deal cards + tap-to-book picker"},
+                {"command": "links", "description": "Select a deal from latest bulk batch"},
                 {"command": "deals", "description": f"Best round-trip cities & countries from {home}"},
                 {"command": "search", "description": "Search route: /search DXB 2027-02-15"},
                 {"command": "book", "description": "Confirm option & get booking links"},
@@ -285,27 +424,7 @@ def configure_profile() -> None:
             ]
         },
     )
-    welcome = tg_call(
-        token,
-        "sendMessage",
-        {
-            "chat_id": chat_id,
-            "text": "Your Flight Deals Radar bot is configured & live!\n\nTap the Menu button (bottom-left) to use /daily, /deals, /search, /book, /watches, /check, /moat, /alerts, and /status.\n\n(Locked strictly to your private chat ID.)",
-            "disable_web_page_preview": True,
-        },
-    )
-    print(
-        json.dumps(
-            {
-                "setMyName": name_res.get("ok"),
-                "setMyShortDescription": short_res.get("ok"),
-                "setMyDescription": desc_res.get("ok"),
-                "setMyCommands": cmd_res.get("ok"),
-                "welcomeSent": welcome.get("ok"),
-            },
-            indent=2,
-        )
-    )
+    print(json.dumps({"setMyName": name_res.get("ok"), "setMyShortDescription": short_res.get("ok"), "setMyDescription": desc_res.get("ok"), "setMyCommands": cmd_res.get("ok")}, indent=2))
 
 
 if __name__ == "__main__":

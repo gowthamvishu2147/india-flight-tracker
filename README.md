@@ -128,7 +128,8 @@ $PY $CLI moat
 
 | Command | Action |
 |---|---|
-| `/daily` | Year-round scan across home & alt Indian hubs + boarding-pass cards with booking links |
+| `/daily` | Year-round scan across home & alt Indian hubs + boarding-pass cards + **tap-to-book picker** |
+| `/links` | Re-open interactive inline buttons to pick any deal from the latest bulk batch & get its booking link |
 | `/deals [region] [nights]` | Best round-trip cities & countries from your home airport |
 | `/search <DEST> <DATE> [RETURN\|oneway] [CABIN]` | Live route search + junk filter + judgement call |
 | `/book <id>` | Confirm last option & receive booking links |

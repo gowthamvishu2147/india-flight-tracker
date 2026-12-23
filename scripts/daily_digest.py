@@ -199,14 +199,17 @@ def run_digest(
             winners.append(c)
             seen_dest.add(c["destination_iata"])
 
-    # Live re-verify, render boarding-pass JPEG cards, and send to Telegram!
+    # Render boarding-pass JPEG cards, save selectable batch, and send to Telegram with interactive buttons!
     sent_results: list[dict[str, Any]] = []
+    batch_items: list[dict[str, Any]] = []
     token = cfg.get("telegram_bot_token")
     chat_id = str(cfg.get("telegram_chat_id") or "")
 
-    for w in winners:
+    for idx, w in enumerate(winners, 1):
+        w["deal_num"] = idx
         card_path = dc.render_deal_card(w)
-        caption = dc.format_deal_caption(w)
+        # Keep card captions clean — user selects a deal below to get the exact booking link!
+        caption = dc.format_deal_caption({**w, "booking_url": ""})
         tg_ok = False
         tg_err = None
         if send_telegram and token and chat_id:
@@ -214,26 +217,73 @@ def run_digest(
             tg_ok = bool(resp.get("ok"))
             if not tg_ok:
                 tg_err = str(resp)
-            time.sleep(0.6)
-        sent_results.append(
-            {
-                "origin": w["origin"],
-                "destination": w["destination_iata"],
-                "city": w["city_name"],
-                "price": w["price"],
-                "usual_price": w["usual_price"],
-                "depart_date": w["depart_date"],
-                "return_date": w["return_date"],
-                "verdict": w["verdict"],
-                "score": w["score"],
-                "is_alt_airport": w["is_alt_airport"],
-                "net_savings": w["net_savings"],
-                "card_path": str(card_path),
-                "booking_url": w["booking_url"],
-                "telegram_sent": tg_ok,
-                "telegram_error": tg_err,
-            }
+            time.sleep(0.5)
+        entry = {
+            "id": idx,
+            "origin": w["origin"],
+            "destination": w["destination_iata"],
+            "city": w["city_name"],
+            "country": w.get("country", ""),
+            "price": w["price"],
+            "usual_price": w["usual_price"],
+            "depart_date": w["depart_date"],
+            "return_date": w["return_date"],
+            "cabin": w["cabin"],
+            "airline": w.get("airline"),
+            "stops": w.get("stops"),
+            "verdict": w["verdict"],
+            "score": w["score"],
+            "is_alt_airport": w["is_alt_airport"],
+            "net_savings": w["net_savings"],
+            "card_path": str(card_path),
+            "booking_url": w["booking_url"],
+            "telegram_sent": tg_ok,
+            "telegram_error": tg_err,
+        }
+        sent_results.append(entry)
+        batch_items.append(entry)
+
+    # Save bulk batch so Telegram buttons, /links, and /book <id> can retrieve exact booking links on tap!
+    if batch_items:
+        shared_path = DATA_DIR / "shared_deals.json"
+        shared_path.write_text(
+            json.dumps({"saved_at": datetime.now().isoformat(timespec="seconds"), "deals": batch_items}, indent=2),
+            encoding="utf-8",
         )
+
+    # Send interactive Telegram selection picker right beneath the bulk cards
+    if send_telegram and token and chat_id and batch_items:
+        keyboard = [
+            [
+                {
+                    "text": f"#{b['id']} {b['origin']}→{b['destination']} {b['city']} ({dc.fmt_inr(b['price'])})",
+                    "callback_data": f"deal:{b['id']}",
+                }
+            ]
+            for b in batch_items
+        ]
+        keyboard.append([{"text": "📎 Get All Booking Links", "callback_data": "deal:all"}])
+        lines = ["Select a deal below to get the booking link:"]
+        for b in batch_items:
+            alt_tag = " [ALT]" if b["is_alt_airport"] else ""
+            lines.append(f"#{b['id']} {b['origin']}→{b['destination']} ({b['city']}) — {dc.fmt_inr(b['price'])}{alt_tag} · {b['verdict']}")
+        import urllib.request
+        payload = {
+            "chat_id": chat_id,
+            "text": "\n".join(lines),
+            "reply_markup": {"inline_keyboard": keyboard},
+            "disable_web_page_preview": True,
+        }
+        try:
+            req = urllib.request.Request(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            urllib.request.urlopen(req, timeout=15).read()
+        except Exception as exc:
+            errors.append(f"picker_send: {exc}")
 
     return {
         "ran_at": datetime.now().isoformat(timespec="seconds"),
